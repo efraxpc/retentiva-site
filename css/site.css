@@ -320,3 +320,25 @@ strong { font-weight: 600; }
 .wa-float:hover, .wa-float:focus-visible { background: #178F45; transform: translateY(-2px); }
 .wa-float:focus-visible { outline: 3px solid #FFDF00; outline-offset: 3px; }
 @media (max-width: 640px) { .wa-float { padding: 14px; } .wa-float span { display: none; } }
+
+/* Formulário "Peça mais informações" */
+.lead__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 80px); align-items: start; }
+.lead h2 { font-size: clamp(2rem, 4vw, 3rem); color: var(--night); }
+.lead__head p { margin-top: 16px; color: var(--ink-soft); max-width: 26em; }
+.lead__notes { margin-top: 24px; display: grid; gap: 10px; }
+.lead__notes li { padding-left: 26px; position: relative; color: var(--ink); }
+.lead__notes li::before { content: ""; position: absolute; left: 0; top: .55em; width: 12px; height: 12px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(0,156,59,.18); }
+.lead__form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; background: #fff; border: 1px solid var(--rule); border-radius: 20px; padding: clamp(24px, 4vw, 40px); }
+.field { display: grid; gap: 6px; }
+.field--wide { grid-column: 1 / -1; }
+.field label { font-size: .9375rem; font-weight: 600; color: var(--night); }
+.field input, .field select, .field textarea { font: inherit; font-size: 1rem; color: var(--ink); background: #fff; border: 1px solid #B8C3D1; border-radius: 10px; padding: 12px 14px; width: 100%; }
+.field textarea { resize: vertical; min-height: 110px; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: 3px solid var(--yellow); outline-offset: 1px; border-color: var(--night); }
+.field [aria-invalid="true"] { border-color: #B42318; }
+.lead__err { grid-column: 1 / -1; color: #B42318; font-weight: 600; margin: 0; }
+.lead__send { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.lead__send .btn { border: 0; cursor: pointer; }
+.lead__hint { font-size: .875rem; color: var(--ink-soft); }
+@media (max-width: 860px) { .lead__grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .lead__form { grid-template-columns: 1fr; } }

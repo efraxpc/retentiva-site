@@ -239,6 +239,53 @@
     </div>
   </section>
 
+  <section class="sec sec--mist lead" id="fale" aria-labelledby="lead-h">
+    <div class="wrap lead__grid">
+      <div class="lead__head">
+        <h2 id="lead-h">Peça mais informações</h2>
+        <p>Conte o contexto da sua empresa. Respondemos em até um dia útil, com o próximo passo sugerido.</p>
+        <ul class="lead__notes">
+          <li>Conversa direta com um especialista sênior</li>
+          <li>NDA disponível antes de qualquer detalhe sensível</li>
+          <li>Sem compromisso</li>
+        </ul>
+      </div>
+      <form class="lead__form" id="lead-form" novalidate>
+        <div class="field"><label for="f-nome">Nome *</label><input id="f-nome" name="nome" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="f-email">E-mail corporativo *</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="f-tel">Telefone *</label><input id="f-tel" name="telefone" type="tel" autocomplete="tel" required></div>
+        <div class="field"><label for="f-emp">Empresa *</label><input id="f-emp" name="empresa" type="text" autocomplete="organization" required></div>
+        <div class="field"><label for="f-cargo">Cargo *</label>
+          <select id="f-cargo" name="cargo" required>
+            <option value="">Selecione</option>
+            <option>CEO / Sócio(a)</option><option>CIO / Diretor(a) de TI</option><option>CTO / Head de Tecnologia</option>
+            <option>CISO / Segurança da Informação</option><option>CDO / Dados</option><option>Gerente de TI</option>
+            <option>Gerente de área de negócio</option><option>Arquiteto(a) de Soluções</option><option>Tech Lead / Desenvolvedor(a)</option>
+            <option>Analista</option><option>Outro</option>
+          </select></div>
+        <div class="field"><label for="f-porte">Porte da empresa *</label>
+          <select id="f-porte" name="porte" required>
+            <option value="">Selecione</option>
+            <option>Até 50 colaboradores</option><option>51 a 200</option><option>201 a 500</option>
+            <option>501 a 1.000</option><option>1.001 a 5.000</option><option>Mais de 5.000</option>
+          </select></div>
+        <div class="field field--wide"><label for="f-int">Interesse *</label>
+          <select id="f-int" name="interesse" required>
+            <option value="">Selecione</option>
+            <option>Projetos de IA corporativa</option><option>Alocação de profissionais</option>
+            <option>Governança e segurança de IA</option><option>Roadmap de IA</option>
+            <option>Diagnóstico de 30 minutos</option><option>Quero trabalhar com a Retentiva</option>
+          </select></div>
+        <div class="field field--wide"><label for="f-msg">Conte sua necessidade *</label><textarea id="f-msg" name="mensagem" rows="4" required></textarea></div>
+        <p class="lead__err" id="lead-err" role="alert" hidden>Preencha todos os campos marcados com *.</p>
+        <div class="field--wide lead__send">
+          <button class="btn btn--go" type="submit">Enviar pelo WhatsApp</button>
+          <span class="lead__hint">Abre o WhatsApp com a mensagem pronta. Para vagas, abre o seu e-mail para rh@.</span>
+        </div>
+      </form>
+    </div>
+  </section>
+
   <section class="sec close" id="contato" aria-labelledby="close-h">
     <div class="wrap">
       <div class="close__panel">

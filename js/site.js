@@ -66,3 +66,31 @@
     });
   });
 })();
+
+/* Formulário "Peça mais informações": sem servidor; monta a mensagem e abre WhatsApp (ou e-mail para vagas) */
+(function () {
+  var f = document.getElementById('lead-form');
+  if (!f) return;
+  var err = document.getElementById('lead-err');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ok = true;
+    Array.prototype.forEach.call(f.querySelectorAll('[required]'), function (el) {
+      var bad = !el.value.trim() || (el.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value.trim()));
+      el.setAttribute('aria-invalid', bad ? 'true' : 'false');
+      if (bad) ok = false;
+    });
+    err.hidden = ok;
+    if (!ok) { f.querySelector('[aria-invalid="true"]').focus(); return; }
+    var v = function (n) { return f.elements[n].value.trim(); };
+    var txt = 'Olá, vim pelo site da Retentiva.\n\n' +
+      'Nome: ' + v('nome') + '\nE-mail: ' + v('email') + '\nTelefone: ' + v('telefone') +
+      '\nEmpresa: ' + v('empresa') + '\nCargo: ' + v('cargo') + '\nPorte: ' + v('porte') +
+      '\nInteresse: ' + v('interesse') + '\n\nNecessidade:\n' + v('mensagem');
+    if (v('interesse') === 'Quero trabalhar com a Retentiva') {
+      location.href = 'mailto:rh@retentivaconsultoria.com.br?subject=' + encodeURIComponent('Banco de talentos - ' + v('nome')) + '&body=' + encodeURIComponent(txt);
+    } else {
+      window.open('https://wa.me/5511934405152?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+    }
+  });
+})();
