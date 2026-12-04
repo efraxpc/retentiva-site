@@ -342,3 +342,41 @@ strong { font-weight: 600; }
 .lead__hint { font-size: .875rem; color: var(--ink-soft); }
 @media (max-width: 860px) { .lead__grid { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .lead__form { grid-template-columns: 1fr; } }
+
+/* ===== Polimento v2.1 (design-taste-frontend) ===== */
+:root {
+  --head: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --text: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+}
+body { font-size: 1.0625rem; letter-spacing: -0.003em; }
+h1 { font-weight: 600; letter-spacing: -0.035em; }
+h2, .lead h2, .close h2 { font-weight: 600; font-size: clamp(2rem, 3.6vw, 3rem); letter-spacing: -0.03em; line-height: 1.08; }
+h3, .offer h3, .route h3 { font-weight: 600; font-size: clamp(1.25rem, 1.6vw, 1.4375rem); letter-spacing: -0.015em; line-height: 1.25; }
+.ask__list h3 { font-size: 1.1875rem; }
+.ledger dt { font-weight: 600; font-size: clamp(2.75rem, 4.6vw, 3.75rem); }
+
+/* Botões: um só sistema (verde = ação, contorno = secundária), passo no hover e pressão no clique */
+.btn { transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .18s ease; }
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(1px); }
+
+/* Serviços em cartões, grade de duas colunas */
+.offers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.offer, .offer:first-child { padding: 28px; border: 1px solid var(--rule); border-radius: 18px; background: #fff;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.offer:hover { transform: translateY(-2px); border-color: #B8C3D1; box-shadow: 0 10px 28px rgba(11,42,91,.08); }
+.offer p { max-width: none; }
+.offer__meta { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--rule); }
+.offer--free { grid-column: 1 / -1; margin-top: 0; border: 0; border-left: 6px solid var(--green); border-radius: 18px; padding: 32px 36px; background: var(--mist); }
+.offer--free:hover { transform: none; box-shadow: none; }
+.offer__meta a:focus-visible, .talent a:focus-visible { outline: 2px solid var(--night); outline-offset: 3px; text-decoration: underline; }
+
+/* Contraste e alinhamento */
+.results__head > p { color: var(--ink); }
+.wa-float { background: #0F7A3B; }
+.wa-float:hover, .wa-float:focus-visible { background: #0B6330; }
+.foot__brand img { margin-left: 0; }
+.stack .wrap { padding-block: 56px; }
+
+@media (max-width: 860px) { .offers { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .btn, .offer { transition: none; } .btn:hover, .btn:active, .offer:hover { transform: none; } }
