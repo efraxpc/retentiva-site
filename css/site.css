@@ -380,3 +380,23 @@ h3, .offer h3, .route h3 { font-weight: 600; font-size: clamp(1.25rem, 1.6vw, 1.
 
 @media (max-width: 860px) { .offers { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .btn, .offer { transition: none; } .btn:hover, .btn:active, .offer:hover { transform: none; } }
+
+/* Nosso jeito (sem números) */
+#jeito .ledger__row--text dt { font-size: clamp(1.5rem, 2.2vw, 1.875rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; color: var(--night); }
+#jeito .ledger__row--text { border-bottom: 1px solid #C5CEDB; }
+
+/* Ajustes 11/12: foco em segurança de agentes */
+.hero__grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); }
+.hero h1 { font-size: clamp(2.5rem, 4.4vw, 4rem); text-wrap: balance; }
+.hero__lead { max-width: 36em; font-size: clamp(1.0625rem, 1.25vw, 1.1875rem); }
+.hero__mark { width: min(100%, 420px); }
+
+/* Serviço principal em destaque, ocupando a linha inteira */
+.offers .offer:first-child { grid-column: 1 / -1; border: 2px solid var(--night); background: linear-gradient(180deg, #F4F7FC 0%, #fff 70%); }
+.offers .offer:first-child h3::before { content: "Serviço principal"; display: block; width: max-content; margin-bottom: 10px; padding: 3px 10px; border-radius: 999px; background: var(--gold); color: var(--night); font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.offers .offer:first-child p:not(.offer__meta) { max-width: 52em; }
+
+@media (max-width: 900px) {
+  .hero__grid { grid-template-columns: minmax(0, 1fr); }
+  .hero__mark { width: min(62vw, 260px); }
+}
