@@ -400,3 +400,11 @@ h3, .offer h3, .route h3 { font-weight: 600; font-size: clamp(1.25rem, 1.6vw, 1.
   .hero__grid { grid-template-columns: minmax(0, 1fr); }
   .hero__mark { width: min(62vw, 260px); }
 }
+
+/* firma 4 pontos (acento Google, nunca dentro do logo) */
+.dots4{display:inline-flex;gap:6px;vertical-align:middle;margin-right:8px}
+.dots4 i{width:9px;height:9px;border-radius:50%;display:block}
+.dots4 i:nth-child(1){background:#4D8DF7}.dots4 i:nth-child(2){background:#E8574A}
+.dots4 i:nth-child(3){background:#F2C230}.dots4 i:nth-child(4){background:#2FA35A}
+.hero__stack{margin-top:14px;font-size:.95rem;opacity:.9;display:flex;align-items:center}
+.foot__stack{font-size:.85rem;opacity:.85;display:flex;align-items:center;margin-top:6px}
